@@ -1,0 +1,12 @@
+grafana:
+  enabled: true
+
+  resources:
+    limits:
+      memory: 512Mi
+
+  livenessProbe:
+    initialDelaySeconds: 120
+
+  readinessProbe:
+    initialDelaySeconds: 120

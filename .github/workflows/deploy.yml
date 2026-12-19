@@ -1,0 +1,201 @@
+name: Build and Deploy Online Boutique
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'helm/**'
+      - 'k8s/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.service }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: adservice
+            context: src/adservice
+          - service: cartservice
+            context: src/cartservice/src
+          - service: checkoutservice
+            context: src/checkoutservice
+          - service: currencyservice
+            context: src/currencyservice
+          - service: emailservice
+            context: src/emailservice
+          - service: frontend
+            context: src/frontend
+          - service: loadgenerator
+            context: src/loadgenerator
+          - service: paymentservice
+            context: src/paymentservice
+          - service: productcatalogservice
+            context: src/productcatalogservice
+          - service: recommendationservice
+            context: src/recommendationservice
+          - service: shippingservice
+            context: src/shippingservice
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::762633814653:role/bedrock-github-actions
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push Linux AMD64 image
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.login-ecr.outputs.registry }}/project-bedrock/${{ matrix.service }}:${{ github.sha }}
+
+  deploy:
+    name: Deploy Online Boutique to EKS
+    runs-on: ubuntu-latest
+    needs: build
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      AWS_REGION: us-east-1
+      CLUSTER_NAME: project-bedrock-cluster
+      REDIS_SECRET_NAME: project-bedrock/cart-redis
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::762633814653:role/bedrock-github-actions
+          aws-region: us-east-1
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: v1.37.0
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+
+      - name: Configure EKS access
+        run: |
+          aws eks update-kubeconfig \
+            --name "$CLUSTER_NAME" \
+            --region "$AWS_REGION"
+          kubectl get nodes
+
+      - name: Set ECR image repository prefix
+        shell: bash
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          PREFIX="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/project-bedrock"
+          echo "ECR_PREFIX=$PREFIX" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=$GITHUB_SHA" >> "$GITHUB_ENV"
+
+      - name: Deploy Online Boutique with Helm
+        shell: bash
+        run: |
+          set +x
+          REDIS=$(aws secretsmanager get-secret-value \
+            --secret-id "$REDIS_SECRET_NAME" \
+            --query SecretString \
+            --output text)
+
+          if [ -z "$REDIS" ] || [ "$REDIS" = "None" ]; then
+            echo "Redis connection string was not retrieved."
+            exit 1
+          fi
+
+          helm upgrade --install onlineboutique ./helm-chart \
+            -n online-boutique --create-namespace \
+            -f helm/values-eks.yaml \
+            --set images.repository="$ECR_PREFIX" \
+            --set images.tag="$IMAGE_TAG" \
+            --set cartDatabase.connectionString="$REDIS" \
+            --wait --timeout 10m
+
+          unset REDIS
+
+      - name: Apply ALB Ingress
+        run: |
+          kubectl apply -f k8s/ingress.yaml
+
+      - name: Wait for ALB hostname
+        shell: bash
+        run: |
+          for attempt in $(seq 1 36); do
+            ALB=$(kubectl get ingress boutique-ingress \
+              -n online-boutique \
+              -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' \
+              2>/dev/null || true)
+
+            if [ -n "$ALB" ]; then
+              echo "ALB_HOSTNAME=$ALB" >> "$GITHUB_ENV"
+              echo "ALB hostname assigned."
+              exit 0
+            fi
+
+            echo "Waiting for ALB hostname: attempt $attempt/36"
+            sleep 10
+          done
+
+          echo "ALB hostname was not assigned within six minutes."
+          exit 1
+
+      - name: Verify ALB health endpoint returns HTTP 200
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          HEALTH_URL="http://$(printf '%s' "$ALB_HOSTNAME")/_healthz"
+
+          for attempt in $(seq 1 30); do
+            STATUS=$(curl -sS \
+              --connect-timeout 5 \
+              --max-time 15 \
+              -o /dev/null \
+              -w '%{http_code}' \
+              "$HEALTH_URL" || true)
+
+            if [ "$STATUS" = "200" ]; then
+              echo "Application health check passed: HTTP 200."
+              exit 0
+            fi
+
+            echo "Health check attempt $attempt/30 returned: $STATUS"
+            sleep 10
+          done
+
+          echo "Application health check failed: expected HTTP 200."
+          exit 1

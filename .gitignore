@@ -1,0 +1,37 @@
+# Terraform working files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Emulator-only configuration and state
+terraform/emulator_override.tf
+terraform/emulator.tfstate*
+terraform/.terraform-emulator/
+
+# Secrets and local credentials
+*.tfvars.secret
+*.tfvars.local
+*.pem
+*.key
+.aws/
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+
+# AWS Emulator installation files (keep out of Git)
+aws-emulator*.deb*
+aws-publishing.asc
+
+# Local emulator log
+evidence/aws-emulator.log
+
+# Local Terraform saved plans
+*.tfplan
+
+# Local production plan evidence
+
+evidence/production-plan.txt

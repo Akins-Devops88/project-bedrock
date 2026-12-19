@@ -1,0 +1,198 @@
+digraph ProjectBedrock {
+    graph [
+        label="PROJECT BEDROCK\nInnovateMart Production Architecture | AWS us-east-1",
+        labelloc="t",
+        fontsize=22,
+        fontname="Arial",
+        bgcolor="#F4F7FB",
+        pad=0.35,
+        nodesep=0.45,
+        ranksep=0.65,
+        splines=ortho,
+        compound=true
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Arial",
+        fontsize=10,
+        color="#607D9B",
+        fillcolor="#FFFFFF",
+        fontcolor="#18324B",
+        margin="0.18,0.12"
+    ];
+
+    edge [
+        color="#526B83",
+        penwidth=1.5,
+        arrowsize=0.8,
+        fontname="Arial",
+        fontsize=9
+    ];
+
+    internet [
+        label="INTERNET\nCustomers",
+        shape=oval,
+        fillcolor="#DCEEFF",
+        color="#2878B5"
+    ];
+
+    subgraph cluster_delivery {
+        label="SOURCE, CI/CD AND CONTAINER REGISTRY";
+        color="#6699CC";
+        style="rounded,filled";
+        fillcolor="#EAF3FC";
+        fontname="Arial";
+        fontsize=13;
+
+        github [
+            label="GitHub Repository\nAkins-Devops88/project-bedrock\nSource: Online Boutique v0.10.7",
+            fillcolor="#FFFFFF"
+        ];
+
+        actions [
+            label="GitHub Actions\nBuild 11 linux/amd64 images\nTerraform and Helm deployment",
+            fillcolor="#DCEBFA"
+        ];
+
+        oidc [
+            label="AWS IAM OIDC Role\nbedrock-github-actions\nShort-lived credentials",
+            fillcolor="#DCEBFA"
+        ];
+
+        ecr [
+            label="Amazon ECR\n11 service repositories\nImage tags: Git commit SHA",
+            fillcolor="#FCECCB",
+            color="#C58B27"
+        ];
+    }
+
+    subgraph cluster_vpc {
+        label="AWS VPC: project-bedrock-vpc | 10.0.0.0/16";
+        color="#39845E";
+        style="rounded,filled";
+        fillcolor="#EAF5ED";
+        fontname="Arial";
+        fontsize=15;
+
+        subgraph cluster_az_a {
+            label="Availability Zone: us-east-1a";
+            color="#78A98B";
+            style="rounded";
+
+            public_a [
+                label="PUBLIC SUBNET A\nInternet gateway route\nNAT Gateway",
+                fillcolor="#FFF0D9",
+                color="#C58B27"
+            ];
+
+            private_a [
+                label="PRIVATE SUBNET A\nEKS worker capacity",
+                fillcolor="#DDF1E4",
+                color="#39845E"
+            ];
+        }
+
+        subgraph cluster_az_b {
+            label="Availability Zone: us-east-1b";
+            color="#78A98B";
+            style="rounded";
+
+            public_b [
+                label="PUBLIC SUBNET B\nInternet-facing ALB subnet",
+                fillcolor="#FFF0D9",
+                color="#C58B27"
+            ];
+
+            private_b [
+                label="PRIVATE SUBNET B\nEKS worker capacity\nRedis subnet group",
+                fillcolor="#DDF1E4",
+                color="#39845E"
+            ];
+        }
+
+        alb [
+            label="AWS Application Load Balancer\nInternet-facing | HTTP :80\nTarget type: IP",
+            fillcolor="#FCECCB",
+            color="#C58B27"
+        ];
+
+        eks [
+            label="Amazon EKS Control Plane\nproject-bedrock-cluster\nKubernetes 1.37",
+            fillcolor="#DCEBFA",
+            color="#2878B5"
+        ];
+
+        nodes [
+            label="Managed Node Group: bedrock-nodes\n3 x t3.medium | AL2023 x86_64\nDistributed across private subnets",
+            fillcolor="#DDF1E4",
+            color="#39845E"
+        ];
+
+        controller [
+            label="AWS Load Balancer Controller\nHelm chart 3.6.3\nIAM role: bedrock-lbc",
+            fillcolor="#FFFFFF"
+        ];
+
+        app [
+            label="ONLINE BOUTIQUE APPLICATION\nNamespace: online-boutique\n11 microservices | Helm: onlineboutique\nFrontend Service and Cart Service",
+            fillcolor="#DCEBFA",
+            color="#2878B5"
+        ];
+
+        redis [
+            label="Amazon ElastiCache for Redis\nbedrock-cart-redis\nPrivate subnets | TCP 6379",
+            fillcolor="#F5E4F0",
+            color="#99558D"
+        ];
+    }
+
+    secrets [
+        label="AWS Secrets Manager\nproject-bedrock/cart-redis\nRedis connection string",
+        fillcolor="#F5E4F0",
+        color="#99558D"
+    ];
+
+    monitoring [
+        label="MONITORING\nPrometheus and Grafana\nHelm release: kps\nNamespace: monitoring",
+        fillcolor="#EAE3FA",
+        color="#8064B2"
+    ];
+
+    cloudwatch [
+        label="Amazon CloudWatch\nEKS control-plane logs\nAPI | Audit | Authenticator",
+        fillcolor="#FFFFFF"
+    ];
+
+    internet -> alb [label="HTTPS/HTTP traffic"];
+    alb -> app [label="Ingress to frontend"];
+    alb -> public_a [style=dashed, arrowhead=none];
+    alb -> public_b [style=dashed, arrowhead=none];
+
+    public_a -> internet [label="Internet Gateway", style=dashed, constraint=false];
+    public_a -> private_a [label="NAT egress", style=dashed];
+    public_a -> private_b [style=dashed, label="Private route"];
+
+    eks -> nodes [label="Manages"];
+    private_a -> nodes [style=dotted, arrowhead=none];
+    private_b -> nodes [style=dotted, arrowhead=none];
+
+    nodes -> app [label="Runs 11 services"];
+    nodes -> controller [label="Runs controller"];
+    app -> redis [label="Cart data"];
+
+    github -> actions [label="Source changes"];
+    actions -> oidc [label="Assume role"];
+    oidc -> ecr [label="Push images"];
+    ecr -> app [label="Pull images"];
+    actions -> secrets [label="Read Redis secret"];
+    actions -> eks [label="Helm deploy / kubectl"];
+
+    app -> monitoring [style=dashed, label="Pod metrics"];
+    eks -> cloudwatch [style=dashed, label="Control-plane logs"];
+
+    { rank=same; github; internet; }
+    { rank=same; actions; alb; }
+    { rank=same; oidc; eks; }
+}
