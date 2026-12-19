@@ -42,7 +42,7 @@ The GitHub repository must be authorised to assume the bedrock-github-actions IA
 
 Never commit AWS access keys, passwords, Terraform state files, saved plans, or secret values to the repository.
 
-## Rehearsal on AWS Emulator
+## Rehearsal on the AWS Emulator
 
 Terraform supports a local AWS Emulator through the use_emulator variable. The rehearsal uses local Terraform state and must not connect to the production S3 backend.
 
@@ -180,7 +180,11 @@ Both workflows use short-lived OIDC credentials. AWS access keys must not be sto
 
 ## Teardown
 
-Keep the production stack running throughout the instructor's grading window. Do not perform teardown until the grade has been published.
+At the end of each work session before the grading window opens, perform steps 1–3 below to remove the application ingress and Terraform-managed infrastructure and reduce AWS charges.
+
+Before the instructor's grading window opens, restore the infrastructure with `terraform apply` and run the `deploy.yml` workflow. Keep the stack running throughout the entire announced grading window.
+
+After your grade is published, perform steps 1–4. Step 4 is the permanent cleanup of the developer access key (if Terraform did not remove it) and the Terraform state bucket.
 
 When teardown is authorised, follow this order:
 
