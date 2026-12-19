@@ -18,6 +18,7 @@ resource "aws_ecr_repository" "services" {
   for_each = local.ecr_services
 
   name                 = "project-bedrock/${each.value}"
+  force_delete         = true
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
