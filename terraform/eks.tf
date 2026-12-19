@@ -118,7 +118,8 @@ resource "aws_eks_addon" "pod_identity_agent" {
   ]
 }
 
-# Grant the Terraform administrator Kubernetes cluster-admin access
+# Grant the Terraform administrator Kubernetes cluster-admin access.
+# Keep this as the stable IAM user ARN, not a temporary GitHub Actions STS session ARN.
 resource "aws_eks_access_entry" "admin" {
   cluster_name  = aws_eks_cluster.main.name
   principal_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/project-bedrock-admin"
