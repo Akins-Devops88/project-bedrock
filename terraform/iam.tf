@@ -83,8 +83,9 @@ resource "aws_iam_role_policy_attachment" "bedrock_lbc" {
 
 # Read-only developer account for assessment grading
 resource "aws_iam_user" "dev_view" {
-  name = "bedrock-dev-view"
-  path = "/"
+  name          = "bedrock-dev-view"
+  path          = "/"
+  force_destroy = true
 
   tags = {
     Name = "bedrock-dev-view"
