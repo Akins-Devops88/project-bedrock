@@ -127,7 +127,11 @@ resource "aws_iam_role" "github_actions" {
         }
 
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:Akins-Devops88/project-bedrock:*"
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:Akins-Devops88@59479084/project-bedrock@149683151:pull_request",
+            "repo:Akins-Devops88@59479084/project-bedrock@149683151:ref:refs/heads/main",
+            "repo:Akins-Devops88@59479084/project-bedrock@149683151:environment:production",
+          ]
         }
       }
     }]
