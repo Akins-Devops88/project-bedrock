@@ -121,7 +121,7 @@ resource "aws_eks_addon" "pod_identity_agent" {
 # Grant the Terraform administrator Kubernetes cluster-admin access
 resource "aws_eks_access_entry" "admin" {
   cluster_name  = aws_eks_cluster.main.name
-  principal_arn = data.aws_caller_identity.current.arn
+  principal_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:user/project-bedrock-admin"
   type          = "STANDARD"
 }
 
