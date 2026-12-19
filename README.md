@@ -42,7 +42,7 @@ The GitHub repository must be authorised to assume the bedrock-github-actions IA
 
 Never commit AWS access keys, passwords, Terraform state files, saved plans, or secret values to the repository.
 
-## Rehearsal on the AWS Emulator
+## Rehearsal on AWS Emulator
 
 Terraform supports a local AWS Emulator through the use_emulator variable. The rehearsal uses local Terraform state and must not connect to the production S3 backend.
 
