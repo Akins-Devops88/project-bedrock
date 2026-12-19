@@ -1,0 +1,129 @@
+PROJECT BEDROCK - DEVELOPER READ-ONLY VERIFICATION
+Sat Dec 19 18:45:59 UTC 2026
+
+===== DEVELOPER AWS IDENTITY =====
+{
+    "Account": "762633814653",
+    "Arn": "arn:aws:iam::762633814653:user/bedrock-dev-view"
+}
+
+===== ATTACHED IAM POLICIES =====
+[
+    "ReadOnlyAccess"
+]
+
+===== INLINE IAM POLICIES =====
+{
+    "PolicyNames": []
+}
+
+===== GROUP MEMBERSHIPS =====
+[]
+
+===== CONSOLE LOGIN PROFILE =====
+{
+    "UserName": "bedrock-dev-view",
+    "PasswordResetRequired": false
+}
+
+===== ACCESS KEY STATUS (NO KEY IDENTIFIERS) =====
+-----------------------------------------
+|            ListAccessKeys             |
++----------------------------+----------+
+|           Created          | Status   |
++----------------------------+----------+
+|  2026-12-19T18:39:03+00:00 |  Active  |
++----------------------------+----------+
+
+===== EKS ACCESS ENTRY =====
+{
+    "Principal": "arn:aws:iam::762633814653:user/bedrock-dev-view",
+    "Type": "STANDARD",
+    "Tags": {
+        "Project": "barakat-2026-capstone"
+    }
+}
+
+===== EKS VIEW POLICY =====
+[
+    {
+        "Policy": "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy",
+        "Scope": "cluster"
+    }
+]
+
+===== DEVELOPER KUBERNETES IDENTITY (REDACTED) =====
+{
+  "username": "arn:aws:iam::762633814653:user/bedrock-dev-view",
+  "uid": "aws-iam-authenticator:762633814653:AIDA3DEEEQJ65DWREAH4A",
+  "groups": [
+    "system:authenticated"
+  ],
+  "extra": {
+    "arn": [
+      "arn:aws:iam::762633814653:user/bedrock-dev-view"
+    ],
+    "canonicalArn": [
+      "arn:aws:iam::762633814653:user/bedrock-dev-view"
+    ],
+    "principalId": [
+      "AIDA3DEEEQJ65DWREAH4A"
+    ],
+    "sessionName": [
+      ""
+    ],
+    "sigs.k8s.io/aws-iam-authenticator/principalId": [
+      "AIDA3DEEEQJ65DWREAH4A"
+    ]
+  }
+}
+
+===== DEVELOPER POD LIST PERMISSION =====
+NAMESPACE         NAME                                                    READY   STATUS    RESTARTS   AGE
+kube-system       aws-load-balancer-controller-6cbdd5f46-9f8vg            1/1     Running   0          9h
+kube-system       aws-load-balancer-controller-6cbdd5f46-hpm2h            1/1     Running   0          9h
+kube-system       aws-node-fpphw                                          2/2     Running   0          9h
+kube-system       aws-node-k977c                                          2/2     Running   0          9h
+kube-system       aws-node-vkjgg                                          2/2     Running   0          9h
+kube-system       coredns-8774575db-fr2n8                                 1/1     Running   0          9h
+kube-system       coredns-8774575db-v7p7g                                 1/1     Running   0          9h
+kube-system       eks-pod-identity-agent-869b6                            1/1     Running   0          9h
+kube-system       eks-pod-identity-agent-g6zkd                            1/1     Running   0          9h
+kube-system       eks-pod-identity-agent-mrwp6                            1/1     Running   0          9h
+kube-system       kube-proxy-45wgj                                        1/1     Running   0          9h
+kube-system       kube-proxy-h5tnf                                        1/1     Running   0          9h
+kube-system       kube-proxy-j664m                                        1/1     Running   0          9h
+monitoring        alertmanager-kps-kube-prometheus-stack-alertmanager-0   2/2     Running   0          8h
+monitoring        kps-grafana-6fd67ffb88-pbf95                            3/3     Running   0          7h10m
+monitoring        kps-kube-prometheus-stack-operator-656fc698db-9dcqz     1/1     Running   0          8h
+monitoring        kps-kube-state-metrics-5cd88566fb-d97w9                 1/1     Running   0          8h
+monitoring        kps-prometheus-node-exporter-7df2w                      1/1     Running   0          8h
+monitoring        kps-prometheus-node-exporter-f7xtc                      1/1     Running   0          8h
+monitoring        kps-prometheus-node-exporter-fl5g2                      1/1     Running   0          8h
+monitoring        prometheus-kps-kube-prometheus-stack-prometheus-0       2/2     Running   0          8h
+online-boutique   adservice-75b59c67d8-xvfpq                              1/1     Running   0          136m
+online-boutique   cartservice-7dcd98b84c-hf8rg                            1/1     Running   0          136m
+online-boutique   checkoutservice-dd5b8c68d-dlpv4                         1/1     Running   0          136m
+online-boutique   currencyservice-77c546bf77-k6v25                        1/1     Running   0          136m
+online-boutique   emailservice-67c69c5c4-4jkjs                            1/1     Running   0          136m
+online-boutique   frontend-869584cd47-pvgxv                               1/1     Running   0          136m
+online-boutique   loadgenerator-b54cdd7b7-9tq7w                           1/1     Running   0          136m
+online-boutique   paymentservice-7fc5db8cdf-99c75                         1/1     Running   0          136m
+online-boutique   productcatalogservice-76789b98c4-w5w89                  1/1     Running   0          136m
+online-boutique   recommendationservice-6b84f5fb46-gsdxv                  1/1     Running   0          136m
+online-boutique   shippingservice-56f444f44b-dhkdl                        1/1     Running   0          136m
+
+===== CREATE DEPLOYMENT PERMISSION =====
+no
+
+===== DELETE POD PERMISSION =====
+no
+
+===== READ SECRET PERMISSION =====
+no
+
+===== AWS SECRET VALUE ACCESS =====
+PASS: AccessDenied.
+
+===== AWS-AUTH CONFIGMAP CHECK =====
+PASS: Developer is not listed in aws-auth.

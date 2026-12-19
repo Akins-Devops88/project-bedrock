@@ -1,0 +1,290 @@
+PROJECT BEDROCK - PRODUCTION VERIFICATION
+Sat Dec 19 18:03:13 UTC 2026
+
+===== LATEST MAIN COMMIT =====
+b01d708 Merge pull request #1 from Akins-Devops88/assessment/terraform-pr-validation
+
+===== SUCCESSFUL APPLICATION IMAGE TAG =====
+f0c30265c898e1aabde4738380fa616404f35d71
+
+===== EKS CLUSTER =====
+{
+    "Name": "project-bedrock-cluster",
+    "Status": "ACTIVE",
+    "Version": "1.37",
+    "SupportType": "STANDARD",
+    "AuthenticationMode": "API"
+}
+
+===== EKS NODE GROUP =====
+{
+    "Status": "ACTIVE",
+    "InstanceTypes": [
+        "t3.medium"
+    ],
+    "AmiType": "AL2023_x86_64_STANDARD",
+    "Scaling": {
+        "minSize": 2,
+        "maxSize": 3,
+        "desiredSize": 3
+    }
+}
+
+===== KUBERNETES NODES =====
+NAME                          STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                            CONTAINER-RUNTIME
+ip-10-0-10-33.ec2.internal    Ready    <none>   8h    v1.37.3-eks-609cc31   10.0.10.33    <none>        Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+ip-10-0-11-248.ec2.internal   Ready    <none>   8h    v1.37.3-eks-609cc31   10.0.11.248   <none>        Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+ip-10-0-11-89.ec2.internal    Ready    <none>   8h    v1.37.3-eks-609cc31   10.0.11.89    <none>        Amazon Linux 2023.12.20261215   6.18.65-133.195.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+
+===== APPLICATION DEPLOYMENTS AND IMAGES =====
+NAME                    READY   DESIRED   IMAGE
+adservice               1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/adservice:f0c30265c898e1aabde4738380fa616404f35d71
+cartservice             1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/cartservice:f0c30265c898e1aabde4738380fa616404f35d71
+checkoutservice         1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/checkoutservice:f0c30265c898e1aabde4738380fa616404f35d71
+currencyservice         1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/currencyservice:f0c30265c898e1aabde4738380fa616404f35d71
+emailservice            1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/emailservice:f0c30265c898e1aabde4738380fa616404f35d71
+frontend                1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/frontend:f0c30265c898e1aabde4738380fa616404f35d71
+loadgenerator           1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/loadgenerator:f0c30265c898e1aabde4738380fa616404f35d71
+paymentservice          1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/paymentservice:f0c30265c898e1aabde4738380fa616404f35d71
+productcatalogservice   1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/productcatalogservice:f0c30265c898e1aabde4738380fa616404f35d71
+recommendationservice   1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/recommendationservice:f0c30265c898e1aabde4738380fa616404f35d71
+shippingservice         1       1         762633814653.dkr.ecr.us-east-1.amazonaws.com/project-bedrock/shippingservice:f0c30265c898e1aabde4738380fa616404f35d71
+
+===== APPLICATION PODS =====
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+adservice-75b59c67d8-xvfpq               1/1     Running   0          93m   10.0.10.200   ip-10-0-10-33.ec2.internal    <none>           <none>
+cartservice-7dcd98b84c-hf8rg             1/1     Running   0          93m   10.0.10.42    ip-10-0-10-33.ec2.internal    <none>           <none>
+checkoutservice-dd5b8c68d-dlpv4          1/1     Running   0          93m   10.0.10.134   ip-10-0-10-33.ec2.internal    <none>           <none>
+currencyservice-77c546bf77-k6v25         1/1     Running   0          93m   10.0.11.26    ip-10-0-11-248.ec2.internal   <none>           <none>
+emailservice-67c69c5c4-4jkjs             1/1     Running   0          93m   10.0.10.216   ip-10-0-10-33.ec2.internal    <none>           <none>
+frontend-869584cd47-pvgxv                1/1     Running   0          93m   10.0.11.10    ip-10-0-11-248.ec2.internal   <none>           <none>
+loadgenerator-b54cdd7b7-9tq7w            1/1     Running   0          93m   10.0.10.233   ip-10-0-10-33.ec2.internal    <none>           <none>
+paymentservice-7fc5db8cdf-99c75          1/1     Running   0          93m   10.0.11.39    ip-10-0-11-248.ec2.internal   <none>           <none>
+productcatalogservice-76789b98c4-w5w89   1/1     Running   0          93m   10.0.11.172   ip-10-0-11-248.ec2.internal   <none>           <none>
+recommendationservice-6b84f5fb46-gsdxv   1/1     Running   0          93m   10.0.11.198   ip-10-0-11-248.ec2.internal   <none>           <none>
+shippingservice-56f444f44b-dhkdl         1/1     Running   0          93m   10.0.10.101   ip-10-0-10-33.ec2.internal    <none>           <none>
+
+===== APPLICATION INGRESS =====
+NAME               CLASS   HOSTS   ADDRESS                                                                  PORTS   AGE
+boutique-ingress   alb     *       k8s-onlinebo-boutique-acadca723c-981750562.us-east-1.elb.amazonaws.com   80      7h56m
+
+===== FRONTEND SERVICE =====
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+frontend   ClusterIP   172.20.42.239   <none>        80/TCP    8h
+
+===== STOREFRONT HTTP TEST =====
+HTTP 200
+
+===== HEALTH ENDPOINT TEST =====
+HTTP 200
+
+===== ELASTICACHE STATUS =====
+{
+    "ID": "bedrock-cart-redis",
+    "Status": "available",
+    "Engine": "redis",
+    "NodeType": "cache.t4g.micro",
+    "Nodes": 1,
+    "TransitEncryption": false
+}
+
+===== ECR REPOSITORIES =====
+---------------------------------------------------------
+|                 DescribeRepositories                  |
++----------------------------------------+--------------+
+|                  Name                  | ScanOnPush   |
++----------------------------------------+--------------+
+|  project-bedrock/frontend              |  True        |
+|  project-bedrock/currencyservice       |  True        |
+|  project-bedrock/adservice             |  True        |
+|  project-bedrock/paymentservice        |  True        |
+|  project-bedrock/checkoutservice       |  True        |
+|  project-bedrock/loadgenerator         |  True        |
+|  project-bedrock/shippingservice       |  True        |
+|  project-bedrock/emailservice          |  True        |
+|  project-bedrock/productcatalogservice |  True        |
+|  project-bedrock/cartservice           |  True        |
+|  project-bedrock/recommendationservice |  True        |
++----------------------------------------+--------------+
+
+===== MONITORING PODS =====
+NAME                                                    READY   STATUS    RESTARTS   AGE
+alertmanager-kps-kube-prometheus-stack-alertmanager-0   2/2     Running   0          7h20m
+kps-grafana-6fd67ffb88-pbf95                            3/3     Running   0          6h27m
+kps-kube-prometheus-stack-operator-656fc698db-9dcqz     1/1     Running   0          7h20m
+kps-kube-state-metrics-5cd88566fb-d97w9                 1/1     Running   0          7h20m
+kps-prometheus-node-exporter-7df2w                      1/1     Running   0          7h20m
+kps-prometheus-node-exporter-f7xtc                      1/1     Running   0          7h20m
+kps-prometheus-node-exporter-fl5g2                      1/1     Running   0          7h20m
+prometheus-kps-kube-prometheus-stack-prometheus-0       2/2     Running   0          7h20m
+
+===== HELM RELEASES =====
+NAME                        	NAMESPACE      	REVISION	UPDATED                                	STATUS  	CHART                             	APP VERSION
+aws-load-balancer-controller	kube-system    	1       	2026-12-19 09:22:15.408018731 +0000 UTC	deployed	aws-load-balancer-controller-3.6.3	v3.6.3     
+kps                         	monitoring     	2       	2026-12-19 11:36:02.810147893 +0000 UTC	deployed	kube-prometheus-stack-96.8.2      	v0.96.0    
+onlineboutique              	online-boutique	2       	2026-12-19 16:29:50.597456123 +0000 UTC	deployed	onlineboutique-0.10.7             	v0.10.7    
+
+===== VPC VERIFICATION =====
+{
+    "VpcId": "vpc-0a88119b95c1228f2",
+    "CIDR": "10.0.0.0/16",
+    "Name": "project-bedrock-vpc",
+    "Project": "barakat-2026-capstone"
+}
+
+===== SUBNET VERIFICATION =====
+[
+    {
+        "SubnetId": "subnet-0b2ee3c852b2b2e07",
+        "AZ": "us-east-1a",
+        "CIDR": "10.0.0.0/24",
+        "Tags": [
+            {
+                "Key": "Name",
+                "Value": "project-bedrock-public-us-east-1a"
+            },
+            {
+                "Key": "kubernetes.io/cluster/project-bedrock-cluster",
+                "Value": "shared"
+            },
+            {
+                "Key": "kubernetes.io/role/elb",
+                "Value": "1"
+            },
+            {
+                "Key": "Project",
+                "Value": "barakat-2026-capstone"
+            }
+        ]
+    },
+    {
+        "SubnetId": "subnet-0981defe380814a9e",
+        "AZ": "us-east-1b",
+        "CIDR": "10.0.1.0/24",
+        "Tags": [
+            {
+                "Key": "Project",
+                "Value": "barakat-2026-capstone"
+            },
+            {
+                "Key": "kubernetes.io/cluster/project-bedrock-cluster",
+                "Value": "shared"
+            },
+            {
+                "Key": "kubernetes.io/role/elb",
+                "Value": "1"
+            },
+            {
+                "Key": "Name",
+                "Value": "project-bedrock-public-us-east-1b"
+            }
+        ]
+    },
+    {
+        "SubnetId": "subnet-0157dd202a38da03f",
+        "AZ": "us-east-1a",
+        "CIDR": "10.0.10.0/24",
+        "Tags": [
+            {
+                "Key": "kubernetes.io/role/internal-elb",
+                "Value": "1"
+            },
+            {
+                "Key": "Project",
+                "Value": "barakat-2026-capstone"
+            },
+            {
+                "Key": "kubernetes.io/cluster/project-bedrock-cluster",
+                "Value": "shared"
+            },
+            {
+                "Key": "Name",
+                "Value": "project-bedrock-private-us-east-1a"
+            }
+        ]
+    },
+    {
+        "SubnetId": "subnet-0b4fa5affb65a0ede",
+        "AZ": "us-east-1b",
+        "CIDR": "10.0.11.0/24",
+        "Tags": [
+            {
+                "Key": "Name",
+                "Value": "project-bedrock-private-us-east-1b"
+            },
+            {
+                "Key": "Project",
+                "Value": "barakat-2026-capstone"
+            },
+            {
+                "Key": "kubernetes.io/cluster/project-bedrock-cluster",
+                "Value": "shared"
+            },
+            {
+                "Key": "kubernetes.io/role/internal-elb",
+                "Value": "1"
+            }
+        ]
+    }
+]
+
+===== NAT GATEWAY VERIFICATION =====
+[
+    {
+        "ID": "nat-0214968e9a3373344",
+        "State": "available",
+        "Subnet": "subnet-0b2ee3c852b2b2e07"
+    }
+]
+
+===== AWS BUDGET VERIFICATION =====
+[
+    {
+        "Name": "bedrock-budget",
+        "Limit": {
+            "Amount": "20.0",
+            "Unit": "USD"
+        },
+        "BudgetType": "COST"
+    }
+]
+
+===== BUDGET NOTIFICATION VERIFICATION =====
+[
+    {
+        "Type": "ACTUAL",
+        "Threshold": 80.0,
+        "Comparison": "GREATER_THAN"
+    }
+]
+
+===== FINAL BUDGET FILTER =====
+[
+    {
+        "Name": "bedrock-budget",
+        "Limit": {
+            "Amount": "20.0",
+            "Unit": "USD"
+        },
+        "Filters": {
+            "TagKeyValue": [
+                "user:Project$barakat-2026-capstone"
+            ]
+        }
+    }
+]
+
+===== BUDGET NOTIFICATION AND SUBSCRIBER =====
+{
+    "Notifications": [
+        {
+            "NotificationType": "ACTUAL",
+            "ComparisonOperator": "GREATER_THAN",
+            "Threshold": 80.0,
+            "NotificationState": "OK"
+        }
+    ]
+}
+[
+    "EMAIL"
+]
